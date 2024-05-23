@@ -19,8 +19,7 @@ extensions = ["go", "env"]
 exclude_dir = ["tmp"]
 # Files or directories to include for watching
 include_dir = ["seva-backend"]
-# Delay before triggering a rebuild (in milliseconds)
-delay = 1000
+
 
 # Log settings
 [log]

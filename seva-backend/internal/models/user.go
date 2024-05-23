@@ -1,0 +1,35 @@
+package models
+
+import "gorm.io/gorm"
+
+type User struct {
+	gorm.Model
+	Name     string `json:"name"`
+	Email    string `json:"email" gorm:"unique"`
+	Password string `json:"password"`
+	Role     string `json:"role"`
+}
+
+type Volunteer struct {
+	gorm.Model
+	UserID uint   `json:"user_id"`
+	Skills string `json:"skills"`
+	// Add more volunteer-specific fields
+}
+
+type Donor struct {
+	gorm.Model
+	UserID    uint   `json:"user_id"`
+	DonorType string `json:"donor_type"`
+	// Add more donor-specific fields
+}
+type RegisterInfo struct {
+	User      User      `json:"user"`
+	Volunteer Volunteer `json:"volunteer"`
+	Donor     Donor     `json:"donor"`
+}
+
+type Credentials struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}

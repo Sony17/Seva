@@ -2,25 +2,18 @@ package main
 
 import (
 	"log"
-	"os"
 	"seva-backend/internal/app"
+	"seva-backend/internal/utils"
 
-	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 )
 
 func main() {
 
-	// Load the environment variables from the .env file
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatalf("Error loading .env file: %v", err)
-	}
-	dsn := os.Getenv("DATABASE_URL")
-
-	// Print the environment variables
-	log.Println("DataBase connection String", dsn)
+	// Initialize database
+	utils.InitDB()
+	defer utils.CloseDB()
 
 	e := echo.New()
 

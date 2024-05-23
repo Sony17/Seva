@@ -3,6 +3,7 @@ package app
 import (
 	"log"
 	"net/http"
+	"seva-backend/internal/handlers"
 
 	"github.com/labstack/echo/v4"
 )
@@ -13,7 +14,7 @@ func SetupRoutes(e *echo.Echo) {
 		log.Println("Handling /HealthCheck request")
 		return c.String(http.StatusOK, "Hello, World! Welcome to Seva Shrinkhala Backend")
 	})
-	// e.POST("/register", handlers.Register)
+	e.POST("/register", handlers.Register)
 	// e.POST("/login", handlers.Login)
 	// e.POST("/user/password/reset", handlers.ResetPassword)
 

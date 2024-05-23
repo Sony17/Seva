@@ -10,16 +10,24 @@ type User struct {
 	Role     string `json:"role"`
 }
 
+// Volunteer model
 type Volunteer struct {
 	gorm.Model
-	UserID uint   `json:"user_id"`
-	Skills string `json:"skills"`
+	UserID    uint   `json:"user_id"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Phone     string `json:"phone"`
+	Skills    string `json:"skills"`
 	// Add more volunteer-specific fields
 }
 
+// Donor model
 type Donor struct {
 	gorm.Model
 	UserID    uint   `json:"user_id"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Phone     string `json:"phone"`
 	DonorType string `json:"donor_type"`
 	// Add more donor-specific fields
 }

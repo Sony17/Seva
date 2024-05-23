@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -21,7 +20,8 @@ func main() {
 	dsn := os.Getenv("DATABASE_URL")
 
 	// Print the environment variables
-	fmt.Printf("DataBase connection String", dsn)
+	log.Println("DataBase connection String", dsn)
+
 	e := echo.New()
 
 	// Middleware

@@ -2,8 +2,8 @@ package main
 
 import (
 	"log"
-	"net/http"
 	"os"
+	"seva-backend/internal/app"
 
 	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v4"
@@ -29,11 +29,7 @@ func main() {
 	e.Use(middleware.Recover())
 
 	// Routes
-	e.GET("/", func(c echo.Context) error {
-		log.Println("Handling / request")
-		return c.String(http.StatusOK, "Hello, World! Welcome to Seva Shrinkhala")
-	})
-
+	app.SetupRoutes(e)
 	// Start server
 	log.Println("Starting server on :8080")
 	if err := e.Start(":8080"); err != nil {

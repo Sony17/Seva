@@ -8,6 +8,7 @@ import (
 	"seva-backend/internal/repositories"
 	"seva-backend/internal/utils"
 	"strings"
+	"time"
 
 	"github.com/labstack/echo/v4"
 	"golang.org/x/crypto/bcrypt"
@@ -72,4 +73,30 @@ func Login(c echo.Context) error {
 	}
 
 	return c.JSON(http.StatusOK, echo.Map{"token": token, "user": user})
+}
+
+func Logout(c echo.Context) error {
+	log.Println("logout")
+	token := c.Request().Header.Get("Authorization")
+	if token == "" {
+		c.Logger().Error("Authorization header missing")
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Authorization header missing"})
+	}
+	token = strings.TrimPrefix(token, "Bearer ")
+
+	expiryTime := time.Now().Add(time.Hour * 1) // Adjust the token expiry time if needed
+	blacklistedToken := models.TokenBlacklist{
+		Token:     token,
+		ExpiresAt: expiryTime,
+	}
+
+	// Log the token and expiration time for debugging
+	c.Logger().Infof("Blacklisting token: %s, expires at: %s", token, expiryTime)
+
+	if err := repositories.SaveToken(&blacklistedToken); err != nil {
+		c.Logger().Errorf("Failed to save blacklisted token: %v", err)
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to blacklist token"})
+	}
+
+	return c.JSON(http.StatusOK, echo.Map{"message": "Logged out successfully"})
 }

@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"seva-backend/internal/app"
+	"seva-backend/internal/repositories"
 	"seva-backend/internal/utils"
 
 	"github.com/joho/godotenv"
@@ -21,7 +22,8 @@ func main() {
 	// Initialize database
 	utils.InitDB()
 	defer utils.CloseDB()
-
+	// Initialize repositories
+	repositories.InitRepository()
 	e := echo.New()
 
 	// Middleware

@@ -11,6 +11,8 @@ cmd = "cd seva-backend && go build -o ../tmp/main ."
 bin = "tmp/main"
 # Full binary execution command including environment variables
 full_bin = "./tmp/main"
+# Include environment variables if needed
+include_env = [".env"]
 
 [watcher]
 # Extensions to watch for changes
@@ -19,7 +21,6 @@ extensions = ["go", "env"]
 exclude_dir = ["tmp"]
 # Files or directories to include for watching
 include_dir = ["seva-backend"]
-
 
 # Log settings
 [log]

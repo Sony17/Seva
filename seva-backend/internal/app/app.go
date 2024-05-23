@@ -15,7 +15,7 @@ func SetupRoutes(e *echo.Echo) {
 		return c.String(http.StatusOK, "Hello, World! Welcome to Seva Shrinkhala Backend")
 	})
 	e.POST("/register", handlers.Register)
-	// e.POST("/login", handlers.Login)
+	e.POST("/login", handlers.Login)
 	// e.POST("/user/password/reset", handlers.ResetPassword)
 
 }

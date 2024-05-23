@@ -19,3 +19,12 @@ func SaveDonor(donor *models.Donor) error {
 	result := utils.DB.Create(donor)
 	return result.Error
 }
+
+func GetUserByEmail(email string) (*models.User, error) {
+	var user models.User
+	result := utils.DB.Where("email = ?", email).First(&user)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &user, nil
+}

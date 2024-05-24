@@ -1,4 +1,5 @@
 # Seva
+<img width="781" alt="Screenshot 2024-05-07 at 12 43 26" src="https://github.com/Sony17/Seva/assets/33352831/c36c234a-9a03-41f2-8c97-c16503407167">
 
 Seva is an innovative platform designed to revolutionize NGO and non-profit operations using blockchain technology for enhanced transparency, accountability, and efficiency.
 

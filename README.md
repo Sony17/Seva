@@ -21,11 +21,12 @@ Seva aims to provide a secure and transparent platform where donors can see exac
 
 ## Features
 
-- User registration and authentication
-- Role-based access control (Donors and Volunteers)
-- Blockchain integration for transparency
-- Health check endpoint
-- Logging and monitoring
+- User Registration and Profile Management
+- Volunteer Time Tracking
+- Donation Tracking and Management
+- Reporting and Analytics
+- Blockchain/Smart Contract Integration for Financial Transactions
+- Notification System
 
 ## Technologies Used
 

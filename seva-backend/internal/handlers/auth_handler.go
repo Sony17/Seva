@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 	"seva-backend/internal/models"
@@ -15,41 +14,45 @@ import (
 )
 
 func Register(c echo.Context) error {
-	log.Println("User Registeration")
-	var registerInfo models.RegisterInfo
-	if err := c.Bind(&registerInfo); err != nil {
+	log.Println("User Registration")
+	var user models.User
+	if err := c.Bind(&user); err != nil {
 		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid request data"})
 	}
 
-	// user := registerInfo.User
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(registerInfo.User.Password), bcrypt.DefaultCost)
+	// Hash the password
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to hash password"})
 	}
-	registerInfo.User.Password = string(hashedPassword)
+	user.Password = string(hashedPassword)
 
-	if err := repositories.SaveUser(&registerInfo.User); err != nil {
+	// Validate role and set nested Volunteer or Donor based on role
+	switch user.Role {
+	case "volunteer":
+		if user.Volunteer == nil {
+			return c.JSON(http.StatusBadRequest, echo.Map{"error": "Volunteer details missing"})
+		}
+	case "donor":
+		if user.Donor == nil {
+			return c.JSON(http.StatusBadRequest, echo.Map{"error": "Donor details missing"})
+		}
+	default:
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid role"})
+	}
+
+	// Save the user along with nested Volunteer or Donor
+	if err := repositories.SaveUser(&user); err != nil {
 		if strings.Contains(err.Error(), "unique constraint") {
 			return c.JSON(http.StatusConflict, echo.Map{"error": "Email already in use"})
 		}
 		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to register user"})
 	}
-	fmt.Println(&registerInfo.User.Role)
 
-	switch registerInfo.User.Role {
-	case "volunteer":
-		registerInfo.Volunteer.UserID = registerInfo.User.ID
-		if err := repositories.SaveVolunteer(&registerInfo.Volunteer); err != nil {
-			return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to register volunteer"})
-		}
-	case "donor":
-		registerInfo.Donor.UserID = registerInfo.User.ID
-		if err := repositories.SaveDonor(&registerInfo.Donor); err != nil {
-			return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to register donor"})
-		}
-	}
-	registerInfo.User.Password = ""
-	return c.JSON(http.StatusCreated, echo.Map{"message": "User successfully registered", "user": registerInfo.User})
+	// Clear the password before sending the response
+	user.Password = ""
+
+	return c.JSON(http.StatusCreated, echo.Map{"message": "User successfully registered", "user": user})
 }
 
 func Login(c echo.Context) error {

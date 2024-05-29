@@ -10,16 +10,6 @@ func SaveUser(user *models.User) error {
 	return result.Error
 }
 
-func SaveVolunteer(volunteer *models.Volunteer) error {
-	result := utils.DB.Create(volunteer)
-	return result.Error
-}
-
-func SaveDonor(donor *models.Donor) error {
-	result := utils.DB.Create(donor)
-	return result.Error
-}
-
 func GetUserByEmail(email string) (*models.User, error) {
 	var user models.User
 	result := utils.DB.Where("email = ?", email).First(&user)
@@ -30,9 +20,8 @@ func GetUserByEmail(email string) (*models.User, error) {
 }
 func GetUserByID(userID uint) (*models.User, error) {
 	var user models.User
-	result := utils.DB.First(&user, userID)
-	if result.Error != nil {
-		return nil, result.Error
+	if err := db.Preload("Volunteer").Preload("Donor").First(&user, userID).Error; err != nil {
+		return nil, err
 	}
 	return &user, nil
 }

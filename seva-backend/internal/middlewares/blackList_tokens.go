@@ -1,6 +1,7 @@
 package middlewares
 
 import (
+	"log"
 	"net/http"
 	"seva-backend/internal/repositories"
 	"strings"
@@ -17,7 +18,7 @@ func TokenBlacklistMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
 		token = strings.TrimPrefix(token, "Bearer ")
 
 		isBlacklisted, err := repositories.IsTokenBlacklisted(token)
-
+		log.Println("isBlacklisted", isBlacklisted)
 		if err != nil {
 			return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Internal server error"})
 		}

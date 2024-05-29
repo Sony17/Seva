@@ -1,6 +1,7 @@
 package middlewares
 
 import (
+	"log"
 	"net/http"
 
 	"github.com/labstack/echo/v4"
@@ -10,14 +11,18 @@ import (
 func RoleCheckMiddleware(allowedRoles ...string) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
+			log.Println("role check start")
 			// Safely assert userRole from the context
 			userRoleInterface := c.Get("role")
+			log.Println("role check s", userRoleInterface)
 
 			userRole, ok := userRoleInterface.(string)
 			if !ok {
 				// Handle the case where userRole is not a string or is missing
 				return echo.NewHTTPError(http.StatusUnauthorized, "User role is missing or not a string")
 			}
+			log.Println("role check s", userRole)
+
 			// Check if the user's role is in the list of allowed roles
 			for _, role := range allowedRoles {
 				if userRole == role {

@@ -28,3 +28,16 @@ func GetUserByEmail(email string) (*models.User, error) {
 	}
 	return &user, nil
 }
+func GetUserByID(userID uint) (*models.User, error) {
+	var user models.User
+	result := utils.DB.First(&user, userID)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &user, nil
+}
+
+func UpdateUser(user *models.User) error {
+	result := utils.DB.Save(user)
+	return result.Error
+}

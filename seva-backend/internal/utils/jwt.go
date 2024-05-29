@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	"github.com/golang-jwt/jwt"
 )
@@ -13,6 +14,9 @@ func GenerateToken(userID uint, role string) (string, error) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": userID,
 		"role":    role,
+		"iat":     time.Now().Unix(),                        // Issued At
+		"jti":     fmt.Sprintf("%d", time.Now().UnixNano()), // Unique identifier
+		"exp":     time.Now().Add(24 * time.Hour).Unix(),    // Expiry
 	})
 
 	jwt_signing_key := []byte(os.Getenv("JWT_SIGNING_KEY"))

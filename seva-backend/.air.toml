@@ -1,39 +1,22 @@
-# .air.toml
+# .air.toml in the project root
 
-# Root directory of the project
+# Root directory of your project
 root = "."
 tmp_dir = "tmp"
 
 [build]
-# Command to build the Go application inside seva-backend directory
-cmd = "cd seva-backend && go build -o ../tmp/main ."
-# Binary path
-bin = "tmp/main"
-# Full binary execution command including environment variables
-full_bin = "./tmp/main"
-# Include environment variables if needed
-include_env = [".env"]
+  # Command to build your project
+  cmd = "go build -o ./tmp/main ./cmd/server"
+  # Path to the built binary to execute
+  bin = "tmp/main"
+  include = [".go", ".mod", ".env"]
+  exclude = ["frontend/*", "ai_models/*", "scripts/*"]
 
-[watcher]
-# Extensions to watch for changes
-extensions = ["go", "env"]
-# Files or directories to exclude from watching
-exclude_dir = ["tmp"]
-# Files or directories to include for watching
-include_dir = ["seva-backend"]
-
-# Log settings
 [log]
-# Log level (debug, info, warn, error)
-level = "debug"
+  time = true
 
 [color]
-error = "red"
-warning = "yellow"
-info = "cyan"
-debug = "blue"
-trace = "white"
-
-[server]
-# If you need to pass any flags to your server binary
-flags = ""
+  main = "yellow"
+  watcher = "cyan"
+  build = "green"
+  runner = "magenta"

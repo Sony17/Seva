@@ -23,7 +23,6 @@ func SaveToken(blacklistedToken *models.TokenBlacklist) error {
 }
 
 func IsTokenBlacklisted(token string) (bool, error) {
-	log.Println("IsTokenBlacklisted1")
 
 	var blacklistedToken models.TokenBlacklist
 	if db == nil {
@@ -32,7 +31,6 @@ func IsTokenBlacklisted(token string) (bool, error) {
 	}
 
 	if err := db.Where("token = ?", token).First(&blacklistedToken).Error; err != nil {
-		log.Println("IsTokenBlacklisted2")
 		log.Println(err)
 		if err == gorm.ErrRecordNotFound {
 			log.Println("ErrRecordNotFound")

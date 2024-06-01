@@ -4,53 +4,58 @@ import (
 	"seva-backend/internal/models"
 )
 
-func GetVolunteerIDByUserID(userID uint) (uint, error) {
-	var volunteer models.Volunteer
-	if err := db.Where("user_id = ?", userID).First(&volunteer).Error; err != nil {
+func GetTotalDonations() (int, error) {
+	var count int64
+	if err := db.Model(&models.Donation{}).Count(&count).Error; err != nil {
 		return 0, err
 	}
-	return volunteer.ID, nil
+	return int(count), nil
 }
 
-// func AddDashboardData(volunteerID uint, data, description string) error {
-// 	dashboardData := models.DashboardData{
-// 		VolunteerID: volunteerID,
-// 		Data:        data,
-// 		Description: description,
-// 	}
-// 	return db.Create(&dashboardData).Error
-// }
+func GetTotalVolunteers() (int, error) {
+	var count int64
+	if err := db.Model(&models.Volunteer{}).Count(&count).Error; err != nil {
+		return 0, err
+	}
+	return int(count), nil
+}
 
-// Function to update dashboard data
-// func UpdateDashboardData(dashboardDataID uint, data, description string) error {
-// 	var dashboardData models.DashboardData
-// 	if err := db.First(&dashboardData, dashboardDataID).Error; err != nil {
-// 		return err
-// 	}
-// 	dashboardData.Data = data
-// 	dashboardData.Description = description
-// 	return db.Save(&dashboardData).Error
-// }
+func GetTotalProjects() (int, error) {
+	var count int64
+	if err := db.Model(&models.Project{}).Count(&count).Error; err != nil {
+		return 0, err
+	}
+	return int(count), nil
+}
 
-// Function to fetch volunteer dashboard data
-// func GetVolunteerDashboardData(userID uint) (interface{}, error) {
-// 	var volunteer models.Volunteer
-// 	if err := db.Where("user_id = ?", userID).First(&volunteer).Error; err != nil {
-// 		return nil, err
-// 	}
+func GetTotalDonationsAmount() (float64, error) {
+	var total float64
+	if err := db.Model(&models.Donation{}).Select("SUM(amount)").Scan(&total).Error; err != nil {
+		return 0, err
+	}
+	return total, nil
+}
 
-// 	var dashboardData []models.DashboardData
-// 	if err := db.Where("volunteer_id = ?", volunteer.ID).Find(&dashboardData).Error; err != nil {
-// 		return nil, err
-// 	}
+func GetNumberOfDonations() (int, error) {
+	var count int64
+	if err := db.Model(&models.Donation{}).Count(&count).Error; err != nil {
+		return 0, err
+	}
+	return int(count), nil
+}
 
-// 	data := struct {
-// 		Volunteer      models.Volunteer
-// 		DashboardItems []models.DashboardData
-// 	}{
-// 		Volunteer:      volunteer,
-// 		DashboardItems: dashboardData,
-// 	}
+func GetTotalVolunteerHours() (int, error) {
+	var total int64
+	if err := db.Model(&models.VolunteerHours{}).Select("SUM(hours)").Scan(&total).Error; err != nil {
+		return 0, err
+	}
+	return int(total), nil
+}
 
-// 	return data, nil
-// }
+func GetNumberOfVolunteers() (int, error) {
+	var count int64
+	if err := db.Model(&models.Volunteer{}).Count(&count).Error; err != nil {
+		return 0, err
+	}
+	return int(count), nil
+}

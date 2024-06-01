@@ -34,6 +34,10 @@ func SetupRoutes(e *echo.Echo) {
 	e.POST("/faqs", handlers.CreateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.PUT("/faqs/:id", handlers.UpdateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.DELETE("/faqs/:id", handlers.DeleteFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.GET("/dashboard", handlers.GetDashboardMetrics, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.GET("/reports/donations", handlers.GetDonationReport, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.GET("/reports/volunteer", handlers.GetVolunteerReport, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)

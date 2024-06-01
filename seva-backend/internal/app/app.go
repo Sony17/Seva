@@ -16,6 +16,8 @@ func SetupRoutes(e *echo.Echo) {
 		return c.String(http.StatusOK, "Hello, World! Welcome to Seva Shrinkhala Backend")
 	})
 	e.POST("/register", handlers.Register)
+	e.POST("/register/admin", handlers.RegisterAdmin)
+
 	e.POST("/login", handlers.Login)
 	e.POST("/logout", handlers.Logout, middlewares.TokenBlacklistMiddleware)
 	e.POST("/user/password/reset", handlers.ResetPassword)
@@ -23,8 +25,18 @@ func SetupRoutes(e *echo.Echo) {
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)
-	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor"))
+	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo"))
 	userGroup.Use(middlewares.TokenBlacklistMiddleware)
 	userGroup.GET("/profile", handlers.Profile)
 	userGroup.PUT("/profile", handlers.UpdateProfile)
+
+	// volunteerGroup := userGroup.Group("/volunteer")
+	// userGroup.Use(middlewares.AuthMiddleware)
+	// userGroup.Use(middlewares.RoleCheckMiddleware("volunteer"))
+	// volunteerGroup.GET("/dashboard", handlers.VolunteerDashboard)
+
+	// donorGroup := userGroup.Group("/donor")
+	// userGroup.Use(middlewares.AuthMiddleware)
+	// userGroup.Use(middlewares.RoleCheckMiddleware("donor"))
+	// donorGroup.GET("/dashboard", handlers.DonorDashboard)
 }

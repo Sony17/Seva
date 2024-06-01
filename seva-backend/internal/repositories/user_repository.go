@@ -20,7 +20,7 @@ func GetUserByEmail(email string) (*models.User, error) {
 }
 func GetUserByID(userID uint) (*models.User, error) {
 	var user models.User
-	if err := db.Preload("Volunteer").Preload("Donor").First(&user, userID).Error; err != nil {
+	if err := db.Preload("Volunteer").Preload("Donor").Preload("NGO").First(&user, userID).Error; err != nil {
 		return nil, err
 	}
 	return &user, nil

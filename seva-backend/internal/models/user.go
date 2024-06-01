@@ -9,7 +9,15 @@ type User struct {
 	Password  string     `json:"password"`
 	Role      string     `json:"role"`
 	Volunteer *Volunteer `json:"volunteer,omitempty"` // Pointer to allow null values
-	Donor     *Donor     `json:"donor,omitempty"`     // Pointer to allow null values
+	Donor     *Donor     `json:"donor,omitempty"`
+	NGO       *NGO       `json:"ngo,omitempty"`
+	// Pointer to allow null values
+}
+type NGO struct {
+	gorm.Model
+	UserID      uint   `json:"user_id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
 }
 
 // Volunteer model

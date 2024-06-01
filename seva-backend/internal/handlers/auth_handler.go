@@ -37,6 +37,11 @@ func Register(c echo.Context) error {
 		if user.Donor == nil {
 			return c.JSON(http.StatusBadRequest, echo.Map{"error": "Donor details missing"})
 		}
+	case "ngo":
+		if user.NGO == nil {
+			return c.JSON(http.StatusBadRequest, echo.Map{"error": "NGO details missing"})
+		}
+
 	default:
 		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid role"})
 	}
@@ -55,6 +60,34 @@ func Register(c echo.Context) error {
 	return c.JSON(http.StatusCreated, echo.Map{"message": "User successfully registered", "user": user})
 }
 
+// Register Admin handler
+func RegisterAdmin(c echo.Context) error {
+	log.Println("Admin Registration")
+	var user models.User
+	if err := c.Bind(&user); err != nil {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid request data"})
+	}
+
+	if user.Role != "admin" {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid role"})
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
+	if err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to hash password"})
+	}
+	user.Password = string(hashedPassword)
+
+	if err := repositories.SaveUser(&user); err != nil {
+		if strings.Contains(err.Error(), "unique constraint") {
+			return c.JSON(http.StatusConflict, echo.Map{"error": "Email already in use"})
+		}
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to register admin"})
+	}
+
+	user.Password = ""
+	return c.JSON(http.StatusCreated, echo.Map{"message": "Admin successfully registered", "user": user})
+}
 func Login(c echo.Context) error {
 	creds := new(models.Credentials)
 	if err := c.Bind(creds); err != nil {

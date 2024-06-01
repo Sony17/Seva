@@ -23,6 +23,7 @@ func RoleCheckMiddleware(allowedRoles ...string) echo.MiddlewareFunc {
 
 			// Check if the user's role is in the list of allowed roles
 			for _, role := range allowedRoles {
+				log.Println(role)
 				if userRole == role {
 					return next(c) // User role is allowed, proceed to the handler
 				}

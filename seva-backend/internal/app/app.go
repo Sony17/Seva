@@ -25,7 +25,7 @@ func SetupRoutes(e *echo.Echo) {
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)
-	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo"))
+	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin"))
 	userGroup.Use(middlewares.TokenBlacklistMiddleware)
 	userGroup.GET("/profile", handlers.Profile)
 	userGroup.PUT("/profile", handlers.UpdateProfile)
@@ -36,6 +36,19 @@ func SetupRoutes(e *echo.Echo) {
 	ngoGroup.POST("/project", handlers.CreateProject)
 	ngoGroup.PUT("/project/:project_id", handlers.UpdateProject)
 	ngoGroup.POST("/project/:project_id/hours/:volunteer_id/approve", handlers.ApproveVolunteerHours)
+
+	// Donor routes
+	donorGroup := userGroup.Group("/donor")
+	userGroup.Use(middlewares.AuthMiddleware)
+	donorGroup.Use(middlewares.RoleCheckMiddleware("donor"))
+	donorGroup.POST("/donate", handlers.MakeDonation)
+	donorGroup.GET("/donations", handlers.GetDonationHistory)
+
+	// Admin routes
+	adminGroup := userGroup.Group("/admin")
+	adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
+	adminGroup.GET("/donations", handlers.GetAllDonations)
+
 	// volunteerGroup := userGroup.Group("/volunteer")
 	// userGroup.Use(middlewares.AuthMiddleware)
 	// userGroup.Use(middlewares.RoleCheckMiddleware("volunteer"))

@@ -1,0 +1,52 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# If you prefer the config file
+go.work.sum
+
+# Go modules
+vendor/
+go.sum
+
+# Go build
+build/
+
+# IDE and Editor specific files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Sensitive files
+*.key
+*.pem
+
+# Dependency directories
+node_modules/
+
+# Generated documentation
+*.docgen
+
+# Miscellaneous
+*.swp
+*~

@@ -25,6 +25,10 @@ func SetupRoutes(e *echo.Echo) {
 	e.GET("/events", handlers.GetAllEvents)
 	e.GET("/events/:id", handlers.GetEventDetails)
 	e.POST("/events/:id/register", handlers.RegisterForEvent, middlewares.AuthMiddleware)
+	e.POST("/feedback", handlers.SubmitFeedback, middlewares.AuthMiddleware)
+	e.GET("/donations", handlers.GetAllDonations, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.GET("/feedback", handlers.GetAllFeedback, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)
@@ -48,9 +52,11 @@ func SetupRoutes(e *echo.Echo) {
 	donorGroup.GET("/donations", handlers.GetDonationHistory)
 
 	// Admin routes
-	adminGroup := userGroup.Group("/admin")
-	adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
-	adminGroup.GET("/donations", handlers.GetAllDonations)
+	// adminGroup := userGroup.Group("/admin")
+	// userGroup.Use(middlewares.AuthMiddleware)
+	// adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
+	// adminGroup.GET("/donations", handlers.GetAllDonations)
+	// adminGroup.GET("/feedback", handlers.GetAllFeedback)
 
 	// volunteerGroup := userGroup.Group("/volunteer")
 	// userGroup.Use(middlewares.AuthMiddleware)

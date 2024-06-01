@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"seva-backend/internal/models"
 	"seva-backend/internal/repositories"
+	"strconv"
 
 	"github.com/labstack/echo/v4"
 )
@@ -43,4 +44,30 @@ func GetAllFeedback(c echo.Context) error {
 	}
 
 	return c.JSON(http.StatusOK, feedbacks)
+}
+
+// UpdateSupportTicket handler
+func UpdateSupportTicket(c echo.Context) error {
+	ticketID, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid support ticket ID"})
+	}
+
+	var ticketUpdate models.SupportTicket
+	if err := c.Bind(&ticketUpdate); err != nil {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid request data"})
+	}
+
+	ticket, err := repositories.GetSupportTicketByID(uint(ticketID))
+	if err != nil {
+		return c.JSON(http.StatusNotFound, echo.Map{"error": "Support ticket not found"})
+	}
+
+	ticket.Status = ticketUpdate.Status
+
+	if err := repositories.UpdateSupportTicket(&ticket); err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to update support ticket"})
+	}
+
+	return c.JSON(http.StatusOK, echo.Map{"message": "Support ticket updated successfully", "ticket": ticket})
 }

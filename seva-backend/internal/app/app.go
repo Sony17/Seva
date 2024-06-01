@@ -27,7 +27,9 @@ func SetupRoutes(e *echo.Echo) {
 	e.POST("/events/:id/register", handlers.RegisterForEvent, middlewares.AuthMiddleware)
 	e.POST("/feedback", handlers.SubmitFeedback, middlewares.AuthMiddleware)
 	e.GET("/donations", handlers.GetAllDonations, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
-	e.GET("/feedback", handlers.GetAllFeedback, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.POST("/support/ticket", handlers.SubmitSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin", "individual"))
+	e.GET("/support/tickets/:id", handlers.GetSupportTicketByID, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.PUT("/support/tickets/:id", handlers.UpdateSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 
 	// Protected routes
 	userGroup := e.Group("/user")
@@ -38,7 +40,7 @@ func SetupRoutes(e *echo.Echo) {
 	userGroup.PUT("/profile", handlers.UpdateProfile)
 
 	ngoGroup := userGroup.Group("/ngo")
-	userGroup.Use(middlewares.AuthMiddleware)
+	ngoGroup.Use(middlewares.AuthMiddleware)
 	ngoGroup.Use(middlewares.RoleCheckMiddleware("ngo"))
 	ngoGroup.POST("/project", handlers.CreateProject)
 	ngoGroup.PUT("/project/:project_id", handlers.UpdateProject)
@@ -46,17 +48,18 @@ func SetupRoutes(e *echo.Echo) {
 
 	// Donor routes
 	donorGroup := userGroup.Group("/donor")
-	userGroup.Use(middlewares.AuthMiddleware)
+	donorGroup.Use(middlewares.AuthMiddleware)
 	donorGroup.Use(middlewares.RoleCheckMiddleware("donor"))
 	donorGroup.POST("/donate", handlers.MakeDonation)
 	donorGroup.GET("/donations", handlers.GetDonationHistory)
 
 	// Admin routes
-	// adminGroup := userGroup.Group("/admin")
-	// userGroup.Use(middlewares.AuthMiddleware)
-	// adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
+	adminGroup := userGroup.Group("/admin")
+	adminGroup.Use(middlewares.AuthMiddleware)
+	adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
 	// adminGroup.GET("/donations", handlers.GetAllDonations)
 	// adminGroup.GET("/feedback", handlers.GetAllFeedback)
+	adminGroup.GET("/support/tickets", handlers.GetAllSupportTickets)
 
 	// volunteerGroup := userGroup.Group("/volunteer")
 	// userGroup.Use(middlewares.AuthMiddleware)

@@ -4,14 +4,23 @@ import "gorm.io/gorm"
 
 type User struct {
 	gorm.Model
-	Name      string     `json:"name"`
-	Email     string     `json:"email" gorm:"unique"`
-	Password  string     `json:"password"`
-	Role      string     `json:"role"`
-	Volunteer *Volunteer `json:"volunteer,omitempty"` // Pointer to allow null values
-	Donor     *Donor     `json:"donor,omitempty"`
-	NGO       *NGO       `json:"ngo,omitempty"`
-	// Pointer to allow null values
+	Name       string      `json:"name"`
+	Email      string      `json:"email" gorm:"unique"`
+	Password   string      `json:"password"`
+	Role       string      `json:"role"`
+	Volunteer  *Volunteer  `json:"volunteer,omitempty"` // Pointer to allow null values
+	Donor      *Donor      `json:"donor,omitempty"`
+	NGO        *NGO        `json:"ngo,omitempty"`
+	Individual *Individual `json:"individual,omitempty"` // Pointer to allow null values
+}
+
+// Individual model
+type Individual struct {
+	gorm.Model
+	UserID    uint   `json:"user_id"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Phone     string `json:"phone"`
 }
 type NGO struct {
 	gorm.Model

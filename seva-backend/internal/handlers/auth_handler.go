@@ -41,7 +41,10 @@ func Register(c echo.Context) error {
 		if user.NGO == nil {
 			return c.JSON(http.StatusBadRequest, echo.Map{"error": "NGO details missing"})
 		}
-
+	case "individual":
+		if user.Individual == nil {
+			return c.JSON(http.StatusBadRequest, echo.Map{"error": "Individual details missing"})
+		}
 	default:
 		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid role"})
 	}

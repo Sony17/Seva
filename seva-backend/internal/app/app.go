@@ -21,11 +21,14 @@ func SetupRoutes(e *echo.Echo) {
 	e.POST("/login", handlers.Login)
 	e.POST("/logout", handlers.Logout, middlewares.TokenBlacklistMiddleware)
 	e.POST("/user/password/reset", handlers.ResetPassword)
-
+	e.POST("/events", handlers.CreateEvent)
+	e.GET("/events", handlers.GetAllEvents)
+	e.GET("/events/:id", handlers.GetEventDetails)
+	e.POST("/events/:id/register", handlers.RegisterForEvent, middlewares.AuthMiddleware)
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)
-	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin"))
+	userGroup.Use(middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin", "individual"))
 	userGroup.Use(middlewares.TokenBlacklistMiddleware)
 	userGroup.GET("/profile", handlers.Profile)
 	userGroup.PUT("/profile", handlers.UpdateProfile)

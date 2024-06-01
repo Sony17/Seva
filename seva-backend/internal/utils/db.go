@@ -26,7 +26,7 @@ func InitDB() {
 	log.Println("Migrating database...")
 
 	// Automigrate models
-	err = db.AutoMigrate(&models.User{}, &models.Volunteer{}, &models.Donor{}, &models.TokenBlacklist{}, &models.NGO{})
+	err = db.AutoMigrate(&models.User{}, &models.Volunteer{}, &models.Donor{}, &models.TokenBlacklist{}, &models.NGO{}, &models.Project{}, &models.VolunteerHours{})
 	if err != nil {
 		log.Fatal("Failed to migrate database:", err)
 	}

@@ -30,6 +30,12 @@ func SetupRoutes(e *echo.Echo) {
 	userGroup.GET("/profile", handlers.Profile)
 	userGroup.PUT("/profile", handlers.UpdateProfile)
 
+	ngoGroup := userGroup.Group("/ngo")
+	userGroup.Use(middlewares.AuthMiddleware)
+	ngoGroup.Use(middlewares.RoleCheckMiddleware("ngo"))
+	ngoGroup.POST("/project", handlers.CreateProject)
+	ngoGroup.PUT("/project/:project_id", handlers.UpdateProject)
+	ngoGroup.POST("/project/:project_id/hours/:volunteer_id/approve", handlers.ApproveVolunteerHours)
 	// volunteerGroup := userGroup.Group("/volunteer")
 	// userGroup.Use(middlewares.AuthMiddleware)
 	// userGroup.Use(middlewares.RoleCheckMiddleware("volunteer"))

@@ -17,7 +17,6 @@ func SetupRoutes(e *echo.Echo) {
 	})
 	e.POST("/register", handlers.Register)
 	e.POST("/register/admin", handlers.RegisterAdmin)
-
 	e.POST("/login", handlers.Login)
 	e.POST("/logout", handlers.Logout, middlewares.TokenBlacklistMiddleware)
 	e.POST("/user/password/reset", handlers.ResetPassword)
@@ -30,7 +29,11 @@ func SetupRoutes(e *echo.Echo) {
 	e.POST("/support/ticket", handlers.SubmitSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin", "individual"))
 	e.GET("/support/tickets/:id", handlers.GetSupportTicketByID, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.PUT("/support/tickets/:id", handlers.UpdateSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
-
+	e.GET("/faqs", handlers.GetAllFAQs)
+	e.GET("/faqs/:id", handlers.GetFAQByID)
+	e.POST("/faqs", handlers.CreateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.PUT("/faqs/:id", handlers.UpdateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+	e.DELETE("/faqs/:id", handlers.DeleteFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	// Protected routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middlewares.AuthMiddleware)

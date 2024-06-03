@@ -20,24 +20,32 @@ func SetupRoutes(e *echo.Echo) {
 	e.POST("/login", handlers.Login)
 	e.POST("/logout", handlers.Logout, middlewares.TokenBlacklistMiddleware)
 	e.POST("/user/password/reset", handlers.ResetPassword)
+
 	e.POST("/events", handlers.CreateEvent)
 	e.GET("/events", handlers.GetAllEvents)
 	e.GET("/events/:id", handlers.GetEventDetails)
 	e.POST("/events/:id/register", handlers.RegisterForEvent, middlewares.AuthMiddleware)
+
 	e.POST("/feedback", handlers.SubmitFeedback, middlewares.AuthMiddleware)
+
 	e.GET("/donations", handlers.GetAllDonations, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	e.POST("/support/ticket", handlers.SubmitSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin", "individual"))
 	e.GET("/support/tickets/:id", handlers.GetSupportTicketByID, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.PUT("/support/tickets/:id", handlers.UpdateSupportTicket, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	e.GET("/faqs", handlers.GetAllFAQs)
 	e.GET("/faqs/:id", handlers.GetFAQByID)
 	e.POST("/faqs", handlers.CreateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.PUT("/faqs/:id", handlers.UpdateFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.DELETE("/faqs/:id", handlers.DeleteFAQ, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	e.GET("/dashboard", handlers.GetDashboardMetrics, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
 	e.GET("/reports/donations", handlers.GetDonationReport, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 	e.GET("/reports/volunteer", handlers.GetVolunteerReport, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
-	e.POST("/notifications/email", handlers.SendEmailNotification, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
+
+	e.POST("/notifications/email", handlers.SendEmailNotification, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("volunteer", "donor", "ngo", "admin", "individual"))
 	e.POST("/notifications/sms", handlers.SendSMSNotification, middlewares.AuthMiddleware, middlewares.RoleCheckMiddleware("admin"))
 
 	// Protected routes
@@ -66,15 +74,6 @@ func SetupRoutes(e *echo.Echo) {
 	adminGroup := userGroup.Group("/admin")
 	adminGroup.Use(middlewares.AuthMiddleware)
 	adminGroup.Use(middlewares.RoleCheckMiddleware("admin"))
-
 	adminGroup.GET("/support/tickets", handlers.GetAllSupportTickets)
 
-	// userGroup.Use(middlewares.AuthMiddleware)
-	// userGroup.Use(middlewares.RoleCheckMiddleware("volunteer"))
-	// volunteerGroup.GET("/dashboard", handlers.VolunteerDashboard)
-
-	// donorGroup := userGroup.Group("/donor")
-	// userGroup.Use(middlewares.AuthMiddleware)
-	// userGroup.Use(middlewares.RoleCheckMiddleware("donor"))
-	// donorGroup.GET("/dashboard", handlers.DonorDashboard)
 }

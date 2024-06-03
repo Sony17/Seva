@@ -70,6 +70,24 @@ func RegisterForEvent(c echo.Context) error {
 	if err := repositories.SaveEventRegistration(&eventRegistration); err != nil {
 		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to register for event"})
 	}
+	user, err := repositories.GetUserByID(userID)
+	if err != nil {
+		return c.JSON(http.StatusNotFound, echo.Map{"error": "User not found"})
+	}
 
+	// Fetch event details from the database
+	event, err := repositories.GetEventByID(uint(eventID))
+	if err != nil {
+		return c.JSON(http.StatusNotFound, echo.Map{"error": "Event not found"})
+	}
+	// Send email notification
+	email := models.EmailNotification{
+		To:      user.Email,
+		Subject: "Event Registration Confirmation",
+		Body:    "Thank you for registering for the event \"" + event.Title + "\". \n\nEvent Details:\n\nTitle: " + event.Title + "\nDescription: " + event.Description + "\nDate: " + event.Date + "\nLocation: " + event.Location + "\n\nWe look forward to your participation.",
+	}
+	if err := SendEmail(&email); err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to send email", "details": err.Error()})
+	}
 	return c.JSON(http.StatusCreated, echo.Map{"message": "Registered for event successfully"})
 }

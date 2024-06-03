@@ -60,6 +60,15 @@ func Register(c echo.Context) error {
 	// Clear the password before sending the response
 	user.Password = ""
 
+	// Send email notification
+	email := models.EmailNotification{
+		To:      user.Email,
+		Subject: "Welcome to Seva Shrinkhala",
+		Body:    "Thank you for joining Seva Shrinkhala. We are excited to have you with us.",
+	}
+	if err := SendEmail(&email); err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to send email", "details": err.Error()})
+	}
 	return c.JSON(http.StatusCreated, echo.Map{"message": "User successfully registered", "user": user})
 }
 
@@ -89,6 +98,15 @@ func RegisterAdmin(c echo.Context) error {
 	}
 
 	user.Password = ""
+	// Send email notification
+	email := models.EmailNotification{
+		To:      user.Email,
+		Subject: "Welcome to Seva Shrinkhala",
+		Body:    "Thank you for joining Seva Shrinkhala as Admin. We are excited to have you with us.",
+	}
+	if err := SendEmail(&email); err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to send email", "details": err.Error()})
+	}
 	return c.JSON(http.StatusCreated, echo.Map{"message": "Admin successfully registered", "user": user})
 }
 func Login(c echo.Context) error {
